@@ -14,6 +14,6 @@ jobs:
           cache: pip
       - name: Install CPU deps
         run: |
-          pip install torch --index-url https://download.pytorch.org/whl/cpu
+          pip install torch torchvision --index-url https://download.pytorch.org/whl/cpu
           pip install segmentation-models-pytorch albumentations opencv-python-headless numpy pytest
       - run: python -m pytest tests -q
