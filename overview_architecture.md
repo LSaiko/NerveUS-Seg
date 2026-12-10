@@ -13,6 +13,8 @@ Binary segmentation of nerve structures in ultrasound images with a U-Net / ResN
 | `src/predict.py` | Plain and TTA inference (`predict_tta` flip, `_elastic`, `_crop`, `_multiscale`) and `evaluate_tta` CLI |
 | `src/visualize.py` | `plot_predictions` (image / ground truth / prediction) |
 | `src/test_seed.py` | Self-check that equal seeds give equal epoch loss |
+| `tests/test_core.py` | pytest suite on synthetic data (CPU, no dataset or pretrained-weight download) |
+| `.github/workflows/ci.yml` | Runs `pytest tests` on CPU for pushes to `master` and PRs |
 
 ## Data flow
 ```
@@ -39,5 +41,5 @@ Windows-safe loading (above); flat imports require running from repo root; data 
 - The headline Dice 0.6875 is tied to one slice-based, subject-block validation split; the opposite split gave about 0.72-0.74 for comparable seeds (README).
 - No held-out test set; no subject-grouped k-fold (open in `to_do.md`).
 - The shipped checkpoint is unseeded and cannot be reproduced; it has not been re-evaluated on the `end` split.
-- No automated tests (only `src/test_seed.py`, which needs the dataset), no CI, unpinned `requirements.txt`.
+- Automated tests cover the code paths only on synthetic data (`tests/`, run by CI); they do not check model quality, and `src/test_seed.py` still needs the dataset. `requirements.txt` is unpinned `requirements.txt`.
 - `models/best_unet.pth` is referenced by the README but is gitignored, so it is not in the repository.

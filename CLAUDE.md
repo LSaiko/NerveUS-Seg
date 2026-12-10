@@ -33,7 +33,11 @@ python src/train.py --data-dir data/ultrasound-nerve-segmentation --epochs 30 --
 python src/predict.py --checkpoint models/best_unet.pth [--val-side end]
 python src/test_seed.py        # needs the dataset present; asserts same seed => identical epoch loss
 ```
-There is no pytest suite, no linter config and no CI workflow in this repo (verified: no `.github/`, no `tests/`). `requirements.txt` is unpinned.
+```
+pip install pytest
+python -m pytest tests -q      # synthetic data, CPU, no downloads; run by .github/workflows/ci.yml
+```
+`tests/conftest.py` puts `src/` on `sys.path`; tests use `num_workers=0` and stub the pretrained encoder weights. There is no linter config. `requirements.txt` is unpinned.
 
 ## Conventions
 Imports inside `src/` are flat (`from dataset import ...`), so run scripts from the repo root as `python src/<script>.py`. Tuning knobs are argparse flags with defaults (`--lr-step 4`, `--lr-gamma 0.5`, `--val-split 0.2`). Open items are tracked in `to_do.md`.
