@@ -1,5 +1,9 @@
 # Ultrasound Nerve Segmentation
 
+[![CI](https://github.com/LSaiko/NerveUS-Seg/actions/workflows/ci.yml/badge.svg)](https://github.com/LSaiko/NerveUS-Seg/actions/workflows/ci.yml)
+[![Python 3.12](https://img.shields.io/badge/python-3.12-22d3ee)](.github/workflows/ci.yml)
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
+
 Binary segmentation of nerve structures in ultrasound images using a U-Net
 with a ResNet34 encoder.
 

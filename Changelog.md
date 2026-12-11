@@ -3,6 +3,7 @@
 Keep-a-Changelog style; dates are commit dates from `git log`. No tagged releases.
 
 ## [Unreleased]
+- Docs: add CI status, Python version and license badges to the top of `README.md`.
 - Tests and CI: add `tests/` pytest suite (loss, metrics, dataset, split, train loop, TTA; synthetic data, CPU only, no downloads) and `.github/workflows/ci.yml` running it on push to `master` and on PRs.
 - Docs: add `CLAUDE.md`, `Changelog.md`, `overview_architecture.md` (branch `docs/standard-docs`).
 
